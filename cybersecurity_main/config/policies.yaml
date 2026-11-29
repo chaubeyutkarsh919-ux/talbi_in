@@ -1,0 +1,63 @@
+# CyberRNA Security Configuration
+# ===============================
+
+# Operating Mode: "shadow" (observe & log only) or "active" (controlled enforcement)
+mode: "shadow"
+
+# Upstream Application (your existing website)
+upstream:
+  host: "127.0.0.1"
+  port: 8000
+  scheme: "http"
+  timeout_seconds: 10.0
+
+# Reverse Proxy Server settings (entry point on your local Mac)
+proxy:
+  host: "0.0.0.0"
+  port: 8080
+
+# Anomaly Detection Settings (IsolationForest)
+detector:
+  batch_size: 10
+  contamination: 0.01
+  random_state: 42
+  anomaly_threshold: 0.50
+  model_path: "models/isolation_forest.pkl"
+  bootstrap_baseline_batches: 120
+
+# Policy State Machine Settings
+policy:
+  cooldown_batches_required: 2
+  modes:
+    - NORMAL
+    - ELEVATED
+    - HIGH_ALERT
+    - EMERGENCY_LOCKDOWN
+
+# Safety Validator (Guards against erratic AI decisions)
+safety:
+  # IP addresses that are never throttled or blocked
+  ip_whitelist:
+    - "127.0.0.1"
+    - "::1"
+    - "10.0.0.1"
+  
+  # Endpoints that must never be blocked (e.g., health probes, system status)
+  protected_endpoints:
+    - "/health"
+    - "/healthz"
+    - "/status"
+    - "/favicon.ico"
+
+  # Maximum rate of defense escalation
+  max_escalation_jump: 2  # Cannot jump straight from NORMAL to EMERGENCY_LOCKDOWN in a single moderate batch
+
+  # Hard cap on drop ratio during testing
+  max_drop_ratio: 0.80
+
+# Logging & Telemetry
+logging:
+  log_file: "logs/cyberrna.log"
+  level: "INFO"
+  log_to_console: false
+

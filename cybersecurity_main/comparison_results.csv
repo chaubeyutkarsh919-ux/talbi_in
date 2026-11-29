@@ -1,0 +1,3 @@
+policy,detected_attacks,missed_attacks,false_alarms,detection_rate,false_positive_rate,legitimate_requests_allowed
+Static baseline,36,4,11,90.0,6.88,149
+CyberRNA,36,4,11,90.0,6.88,149

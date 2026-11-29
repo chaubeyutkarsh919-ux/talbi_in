@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmokeVault | Purveyor of Fine Tobaccos & Cigarettes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d97706'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/></svg>">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#d97706',
+              amber: '#f59e0b',
+              dark: '#090d14',
+              surface: '#0f1623',
+              card: '#151d2e',
+              border: 'rgba(255, 255, 255, 0.08)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-[#090d14] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- ================= TOP NOTICE BAR ================= -->
+  <aside aria-label="Legal Warning" class="bg-gradient-to-r from-red-950/70 via-red-900/60 to-red-950/70 border-b border-red-800/40 py-1.5 px-4 text-center text-xs tracking-wider text-red-200/90 font-medium flex flex-wrap items-center justify-center gap-3">
+    <div class="flex items-center gap-2">
+      <i data-lucide="shield-alert" class="w-4 h-4 text-red-400"></i>
+      <span>SURGEON GENERAL'S WARNING: Smoking Causes Lung Cancer, Heart Disease, and Emphysema. Strictly 21+ Age Verified Only.</span>
+    </div>
+    <a href="/intro" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-[10px] uppercase tracking-widest transition-colors">
+      <i data-lucide="compass" class="w-3 h-3"></i>
+      <span>Launch 3D Corridor Intro ('talbiforever')</span>
+    </a>
+  </aside>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-[#0f1623]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 p-0.5 shadow-md shadow-amber-900/30 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#0f1623] rounded-[10px] flex items-center justify-center">
+            <i data-lucide="flame" class="w-6 h-6 text-amber-500"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-serif-brand text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors">SMOKE<span class="text-amber-500">VAULT</span></span>
+          <p class="text-[10px] tracking-widest uppercase text-slate-400 font-semibold">Tobacconist & Purveyor</p>
+        </div>
+      </a>
+
+      <!-- Quick Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#brands-section" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="crown" class="w-4 h-4 text-amber-500/80"></i>
+          <span>Brands</span>
+        </a>
+        <a href="#catalog-section" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4 text-amber-500/80"></i>
+          <span>Cigarette Types</span>
+        </a>
+        <a href="#about-section" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4 text-amber-500/80"></i>
+          <span>Heritage Blend</span>
+        </a>
+        <a href="/intro" class="hover:text-amber-300 text-amber-400 font-semibold text-xs transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+          <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+          <span>3D Corridor</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold" title="All changes made by admin update instantly for guests">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>Live Guest Sync Active</span>
+        </div>
+        <button id="nav-admin-link" class="hidden text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/30">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+          <span class="font-semibold text-xs tracking-wider uppercase">Admin Portal</span>
+        </button>
+      </nav>
+
+      <!-- Right Header Actions (Auth, Cart, Quick Role Switch) -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Mobile Connect Button -->
+        <button id="btn-mobile-connect" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors flex items-center gap-1.5 text-xs font-semibold" title="Open on your phone with Wi-Fi QR Code">
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+          <span class="hidden sm:inline">Phone Access</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-drawer-toggle" class="relative p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+          <span id="cart-badge-count" class="absolute -top-1.5 -right-1.5 bg-amber-500 text-black font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+          <span class="hidden sm:inline text-xs font-semibold pr-1" id="cart-nav-total">$0.00</span>
+        </button>
+
+        <!-- User Authentication Widget -->
+        <div id="auth-nav-container" class="flex items-center gap-2">
+          <!-- Populated by JS: Logged-in profile or Login/Register buttons -->
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= POST-LOGIN USER DASHBOARD BANNER ================= -->
+  <section id="user-dashboard-banner" class="bg-gradient-to-r from-[#0f1623] via-[#151d2e] to-[#0f1623] border-b border-amber-500/20 py-4 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <div class="flex items-center gap-4">
+        <div id="user-avatar-badge" class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg">
+          <i data-lucide="user" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h2 id="user-greeting" class="text-base sm:text-lg font-bold text-white">Welcome to your Dashboard, Guest</h2>
+            <span id="user-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-slate-800 text-slate-300 border border-slate-700">Guest</span>
+          </div>
+          <p id="user-loyalty-text" class="text-xs text-slate-400">Explore premium tobacco brands or switch views to manage your shop.</p>
+        </div>
+      </div>
+
+      <!-- Quick Switcher Bar (Customer <-> Admin demo quick toggle) -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="bg-black/40 p-1.5 rounded-xl border border-white/10 flex items-center gap-1.5 text-xs">
+          <span class="text-slate-400 px-2 font-medium">Quick Demo Login:</span>
+          <button id="btn-quick-admin" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold border border-amber-500/30 transition-all flex items-center gap-1">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Admin</span>
+          </button>
+          <button id="btn-quick-customer" class="px-2.5 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 font-semibold border border-blue-500/30 transition-all flex items-center gap-1">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span>Customer</span>
+          </button>
+        </div>
+
+        <button id="btn-my-orders" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-white/10 transition-colors flex items-center gap-1.5">
+          <i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i>
+          <span>My Orders</span>
+        </button>
+
+        <button id="btn-open-admin-modal" class="hidden px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-black font-bold text-xs tracking-wide uppercase transition-all shadow-md flex items-center gap-1.5">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Admin Portal</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- HERO INTRODUCTION & VALUE PROPOSITIONS -->
+    <section class="relative rounded-3xl overflow-hidden glass-panel-gold p-8 sm:p-12">
+      <!-- Background Tobacco leaf atmospheric glow -->
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -top-20 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold tracking-widest uppercase">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>The World's Most Iconic Cigarettes & Tobaccos</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black font-serif-brand text-white leading-tight">
+          Curated Tobaccos. <br/>
+          <span class="gold-gradient-text">Sorted by Brand & Cigarette Type.</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          From legendary Full-Flavor Virginia blends to silky Lights, iced Crush menthols, patented recessed filters, and pure additive-free whole leaves. Browse by brand, customize your preferred strength, or manage the live inventory as an administrator.
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="bg-black/40 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+            <div>
+              <p class="text-xs font-bold text-white">100% Authentic</p>
+              <p class="text-[10px] text-slate-400">Direct from bonded storage</p>
+            </div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+            <i data-lucide="truck" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+            <div>
+              <p class="text-xs font-bold text-white">Discreet Delivery</p>
+              <p class="text-[10px] text-slate-400">Odorless sealed packaging</p>
+            </div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+            <i data-lucide="package" class="w-5 h-5 text-blue-400 flex-shrink-0"></i>
+            <div>
+              <p class="text-xs font-bold text-white">Pack & Carton Savings</p>
+              <p class="text-[10px] text-slate-400">Save up to 10% on cartons</p>
+            </div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+            <i data-lucide="sliders" class="w-5 h-5 text-purple-400 flex-shrink-0"></i>
+            <div>
+              <p class="text-xs font-bold text-white">Live Admin Control</p>
+              <p class="text-[10px] text-slate-400">Update brands & inventory</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 1: BRANDS EXPLORER ================= -->
+    <section id="brands-section" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-amber-400 font-bold text-xs tracking-widest uppercase">
+            <i data-lucide="crown" class="w-4 h-4"></i>
+            <span>Browse by Renowned House</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif-brand font-bold text-white mt-1">Iconic Cigarette Brands</h2>
+          <p class="text-slate-400 text-xs sm:text-sm">Click on any brand to isolate and sort their specific cigarette varieties.</p>
+        </div>
+
+        <!-- Brand Action for Admin -->
+        <div id="brand-admin-actions" class="hidden">
+          <button id="btn-admin-add-brand" class="px-3.5 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Add New Brand</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand Ribbon Pills / Cards -->
+      <div id="brands-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Active Brand Spotlight Card (Appears when a brand is selected) -->
+      <div id="brand-spotlight-card" class="hidden glass-panel rounded-2xl p-6 border-l-4 border-l-amber-500">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: CIGARETTE TYPES & CATALOG ================= -->
+    <section id="catalog-section" class="space-y-6 pt-4">
+      
+      <!-- Catalog Controls & Filter Header -->
+      <div class="glass-panel rounded-2xl p-5 space-y-4">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Search input -->
+          <div class="relative flex-grow max-w-lg">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" placeholder="Search by cigarette name, blend, or notes (e.g. Red, Menthol, Crush)..." class="w-full bg-[#090d14] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all">
+            <button id="search-clear-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Sort Dropdown & Brand Selector -->
+          <div class="flex flex-wrap items-center gap-3">
+            
+            <!-- Brand Dropdown Filter -->
+            <div class="flex items-center gap-2">
+              <label for="brand-filter-select" class="text-xs text-slate-400 whitespace-nowrap">Brand:</label>
+              <select id="brand-filter-select" class="bg-[#090d14] border border-white/10 text-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                <option value="all">All Brands</option>
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <!-- Sort By Selector -->
+            <div class="flex items-center gap-2">
+              <label for="sort-select" class="text-xs text-slate-400 whitespace-nowrap">Sort By:</label>
+              <select id="sort-select" class="bg-[#090d14] border border-white/10 text-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                <option value="bestseller">Featured / Bestsellers</option>
+                <option value="brand-asc">Brand (A to Z)</option>
+                <option value="brand-desc">Brand (Z to A)</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="tar-high">Strength: Strong to Mild</option>
+                <option value="tar-low">Strength: Mild to Strong</option>
+                <option value="rating">Customer Rating</option>
+                <option value="name">Product Name (A-Z)</option>
+              </select>
+            </div>
+
+            <!-- Admin Add Product Button -->
+            <div id="product-admin-actions" class="hidden">
+              <button id="btn-admin-add-product" class="px-3.5 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-black font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-md">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Cigarette Type</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Cigarette Type Filter Pills -->
+        <div class="pt-2 border-t border-white/5 flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+          <span class="text-slate-400 font-medium pr-1 whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="filter" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>Cigarette Type:</span>
+          </span>
+          <div id="type-filter-buttons" class="flex items-center gap-1.5 flex-nowrap">
+            <button data-type="all" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-amber-500 text-black">All Types</button>
+            <button data-type="Full Flavor" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Full Flavor</button>
+            <button data-type="Light" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Light / Smooth</button>
+            <button data-type="Menthol" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Menthol / Capsule</button>
+            <button data-type="Ultra Light" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Ultra Light</button>
+            <button data-type="Additive-Free" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Additive-Free / Organic</button>
+            <button data-type="Recessed" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Recessed Filter</button>
+            <button data-type="Slim" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Slims / Charcoal</button>
+            <button data-type="Luxury" class="type-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Luxury / Artisanal</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Catalog Results Count & Active Filters indicator -->
+      <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+        <span id="results-count-text">Showing 22 cigarette varieties</span>
+        <button id="btn-reset-filters" class="hidden text-amber-400 hover:underline flex items-center gap-1">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset All Filters</span>
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="products-empty-state" class="hidden text-center py-16 space-y-4 glass-panel rounded-2xl">
+        <div class="w-16 h-16 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-slate-500">
+          <i data-lucide="package-search" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">No Cigarettes Found</h3>
+        <p class="text-slate-400 text-sm max-w-md mx-auto">No products matched your active filter or search query. Try choosing another brand or clearing your search term.</p>
+        <button id="btn-empty-reset" class="px-4 py-2 rounded-xl bg-amber-500 text-black font-bold text-xs hover:bg-amber-400 transition-colors">Clear All Filters</button>
+      </div>
+
+    </section>
+
+    <!-- ================= SECTION 3: TOBACCO CRAFT & HERITAGE ================= -->
+    <section id="about-section" class="glass-panel rounded-3xl p-8 sm:p-12 space-y-8">
+      <div class="max-w-2xl">
+        <span class="text-amber-500 text-xs font-bold tracking-widest uppercase">The Connoisseur's Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-serif-brand font-bold text-white mt-1">Understanding Cigarette Types & Blends</h2>
+        <p class="text-slate-400 text-sm mt-2">Each cigarette house utilizes distinct leaf curation, curing techniques, and filtration engineering to achieve signature profiles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#090d14]/70 p-6 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">American Blend vs Virginia</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            American Blends combine Virginia (flue-cured sweetness), Burley (toasted nutty body), and Oriental (aromatic spice). Virginia blends (such as Dunhill) rely strictly on pure flue-cured leaves for smooth, natural acidity.
+          </p>
+        </div>
+
+        <div class="bg-[#090d14]/70 p-6 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Crush Capsules & Menthol</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Modern capsule cigarettes feature a microscopic gelatin ball containing concentrated natural mint oils located in the filter. Squeezing the filter releases an immediate rush of sub-zero cooling.
+          </p>
+        </div>
+
+        <div class="bg-[#090d14]/70 p-6 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Advanced Filter Chambers</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Patented recessed filters create an open cooling chamber before the smoke touches the lips. Activated charcoal filters bind harsh impurities while preserving delicate tobacco aromatics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#090d14] border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8 mt-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <div class="space-y-3 md:col-span-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
+          <span class="font-serif-brand text-lg font-bold text-white">SMOKE<span class="text-amber-500">VAULT</span></span>
+        </div>
+        <p class="text-slate-400 text-xs max-w-sm">
+          Licensed Purveyor & E-Commerce Platform for Authentic Cigarettes and Fine Tobaccos. Committed to legal compliance, age verification, and discreet bonded shipment.
+        </p>
+        <p class="text-red-400/90 font-semibold pt-1">
+          Strictly 21+ Sale Only. ID required upon delivery.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-white font-bold tracking-wider uppercase text-xs">Quick Access</h4>
+        <ul class="space-y-1.5">
+          <li><a href="#brands-section" class="hover:text-amber-400 transition-colors">All Cigarette Brands</a></li>
+          <li><a href="#catalog-section" class="hover:text-amber-400 transition-colors">Full Flavor & Lights</a></li>
+          <li><a href="#catalog-section" class="hover:text-amber-400 transition-colors">Menthol & Click Capsules</a></li>
+          <li><a href="#catalog-section" class="hover:text-amber-400 transition-colors">Additive-Free Selection</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-white font-bold tracking-wider uppercase text-xs">Admin & Support</h4>
+        <ul class="space-y-1.5">
+          <li><button id="footer-admin-login-btn" class="hover:text-amber-400 transition-colors text-left">Admin Sign In</button></li>
+          <li><button id="footer-reset-db-btn" class="hover:text-red-400 transition-colors text-left text-slate-500">Reset Demo Database</button></li>
+          <li class="text-slate-500 pt-2">© 2026 SmokeVault Purveyors Ltd.</li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================================== -->
+  <!-- MODALS & DRAWERS SECTION                                       -->
+  <!-- ============================================================== -->
+
+  <!-- 1. AGE VERIFICATION MODAL (21+) -->
+  <div id="age-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-md w-full p-8 modal-content-animated text-center space-y-6 relative overflow-hidden">
+      <div class="w-16 h-16 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center mx-auto text-red-500">
+        <i data-lucide="shield-alert" class="w-8 h-8"></i>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-2xl font-serif-brand font-bold text-white">Age Verification Required</h3>
+        <p class="text-xs text-red-400 font-bold uppercase tracking-wider">Tobacco Products Strictly 21+</p>
+        <p class="text-slate-300 text-sm leading-relaxed pt-2">
+          This website contains tobacco and cigarette products intended exclusively for legal age adults. You must be at least 21 years of age to enter and purchase.
+        </p>
+      </div>
+
+      <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs text-slate-400 text-left space-y-1.5">
+        <p class="flex items-center gap-2 text-slate-300 font-semibold">
+          <i data-lucide="id-card" class="w-4 h-4 text-amber-500"></i>
+          <span>Valid Photo ID Required Upon Courier Delivery</span>
+        </p>
+        <p class="text-[11px] text-slate-500">Falsification of age to purchase tobacco products is prohibited under federal and state regulations.</p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-age-verify" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-sm rounded-xl shadow-lg shadow-amber-900/30 transition-all flex items-center justify-center gap-2">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>I am 21 or Older – Enter Vault</span>
+        </button>
+        <button id="btn-age-decline" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white font-medium text-xs rounded-xl transition-colors">
+          I am under 21 (Exit Site)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. AUTHENTICATION MODAL (SIGN IN / REGISTER) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-md w-full p-8 modal-content-animated relative">
+      <button id="auth-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Tabs: Sign In / Create Account -->
+      <div class="flex items-center border-b border-white/10 mb-6 pb-2 gap-4">
+        <button id="tab-btn-signin" class="text-base font-bold text-amber-400 border-b-2 border-amber-500 pb-2">Sign In</button>
+        <button id="tab-btn-register" class="text-base font-medium text-slate-400 hover:text-white pb-2">Create Account</button>
+      </div>
+
+      <!-- Quick 1-Click Demo Buttons -->
+      <div class="bg-black/50 border border-amber-500/30 rounded-xl p-3 mb-5 space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">⚡ Instant 1-Click Test Access:</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="auth-quick-admin-fill" class="py-1.5 px-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 rounded-lg text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Login Admin</span>
+          </button>
+          <button id="auth-quick-customer-fill" class="py-1.5 px-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/40 rounded-lg text-blue-300 font-bold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span>Login Customer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+          <input type="email" id="signin-email" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="admin@smokevault.com">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input type="password" id="signin-password" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="••••••••">
+        </div>
+        <p id="signin-error" class="hidden text-xs text-red-400 font-medium"></p>
+        <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm rounded-xl transition-all shadow-md">
+          Sign In to Vault
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Full Legal Name</label>
+          <input type="text" id="reg-name" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Alexander Wright">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+          <input type="email" id="reg-email" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="alex@example.com">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Create Password</label>
+          <input type="password" id="reg-password" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="••••••••">
+        </div>
+        <div class="flex items-start gap-2.5 pt-1">
+          <input type="checkbox" id="reg-age-check" required class="mt-1 rounded bg-[#090d14] border-white/20 text-amber-500 focus:ring-amber-500">
+          <label for="reg-age-check" class="text-xs text-slate-300 leading-tight">I certify under penalty of perjury that I am at least 21 years old.</label>
+        </div>
+        <p id="register-error" class="hidden text-xs text-red-400 font-medium"></p>
+        <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm rounded-xl transition-all shadow-md">
+          Complete Registration
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 3. SHOPPING CART SIDE DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cart-drawer-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm drawer-backdrop"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-[#0f1623] border-l border-white/10 flex flex-col shadow-2xl drawer-panel">
+        
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-500"></i>
+            <h3 class="text-lg font-bold text-white">Your Cart</h3>
+            <span id="cart-items-count-badge" class="px-2 py-0.5 rounded-full bg-slate-800 text-amber-400 text-xs font-bold">0 items</span>
+          </div>
+          <button id="cart-close-btn" class="text-slate-400 hover:text-white p-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-white/10 bg-[#090d14]/70 space-y-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Subtotal</span>
+              <span id="cart-subtotal-text" class="text-white font-medium">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Tobacco Excise Tax (8%)</span>
+              <span id="cart-tax-text" class="text-white font-medium">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Insured Courier Shipping</span>
+              <span id="cart-shipping-text" class="text-white font-medium">$0.00</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
+              <span>Estimated Total</span>
+              <span id="cart-total-text" class="text-amber-400 font-serif-brand">$0.00</span>
+            </div>
+          </div>
+
+          <button id="btn-proceed-checkout" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-sm rounded-xl shadow-lg shadow-amber-900/30 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Proceed to Age-Verified Checkout</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-xl w-full p-8 modal-content-animated relative max-h-[90vh] overflow-y-auto">
+      <button id="checkout-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1 mb-6">
+        <h3 class="text-2xl font-serif-brand font-bold text-white flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+          <span>Secure Tobacco Checkout</span>
+        </h3>
+        <p class="text-xs text-slate-400">Complete your shipping destination and age declaration.</p>
+      </div>
+
+      <form id="checkout-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Legal Name</label>
+            <input type="text" id="chk-name" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number (For Delivery OTP)</label>
+            <input type="tel" id="chk-phone" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Street Address</label>
+          <input type="text" id="chk-street" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Apartment, suite, unit, street address">
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">City</label>
+            <input type="text" id="chk-city" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">State / Prov</label>
+            <input type="text" id="chk-state" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="WA">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Postal Code</label>
+            <input type="text" id="chk-zip" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="98101">
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="pt-2">
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Payment Method</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="border border-amber-500/40 bg-amber-500/10 rounded-xl p-3 flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery (Age Verified)" checked class="text-amber-500">
+              <div>
+                <p class="text-xs font-bold text-white">Cash on Delivery</p>
+                <p class="text-[10px] text-slate-400">Driver checks 21+ ID</p>
+              </div>
+            </label>
+            <label class="border border-white/10 bg-slate-900 rounded-xl p-3 flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Credit Card (Simulated)" class="text-amber-500">
+              <div>
+                <p class="text-xs font-bold text-white">Credit Card (Simulated)</p>
+                <p class="text-[10px] text-slate-400">Instant authorization</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Legal Age Declaration -->
+        <div class="bg-black/60 border border-red-500/30 rounded-xl p-3.5 flex items-start gap-3">
+          <input type="checkbox" id="chk-age-declaration" required class="mt-1 rounded bg-[#090d14] border-white/20 text-red-500 focus:ring-red-500">
+          <label for="chk-age-declaration" class="text-xs text-slate-300 leading-snug">
+            <strong>Mandatory Legal Certification:</strong> I certify that I am at least 21 years of age and that adult signature with government photo ID will be provided upon physical delivery of this tobacco order.
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-400">Total Due:</span>
+            <p id="chk-total-display" class="text-xl font-bold text-amber-400 font-serif-brand">$0.00</p>
+          </div>
+          <button type="submit" class="py-3 px-6 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-sm rounded-xl transition-all shadow-md">
+            Confirm & Place Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. ORDER CONFIRMATION MODAL -->
+  <div id="order-success-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-md w-full p-8 modal-content-animated text-center space-y-5">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+        <i data-lucide="check-circle" class="w-8 h-8"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-2xl font-serif-brand font-bold text-white">Order Confirmed!</h3>
+        <p class="text-xs text-amber-400 font-semibold" id="success-order-id">ORD-000000</p>
+        <p class="text-slate-300 text-xs pt-2">
+          Your bonded tobacco shipment has been queued for dispatch. You will receive an SMS and email notification once the courier is in transit.
+        </p>
+      </div>
+
+      <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs text-left space-y-2">
+        <div class="flex justify-between text-slate-400">
+          <span>Tracking Number:</span>
+          <span id="success-tracking-no" class="text-white font-mono-code font-bold">TRK-1234567-US</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>Delivery Verification:</span>
+          <span class="text-emerald-400 font-bold">21+ Photo ID Required</span>
+        </div>
+      </div>
+
+      <button id="btn-success-close" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm rounded-xl transition-colors">
+        Return to Storefront
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. MY ORDERS MODAL -->
+  <div id="orders-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full p-8 modal-content-animated relative max-h-[85vh] flex flex-col">
+      <button id="orders-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1 mb-6 flex-shrink-0">
+        <h3 class="text-2xl font-serif-brand font-bold text-white flex items-center gap-2">
+          <i data-lucide="receipt" class="w-6 h-6 text-amber-500"></i>
+          <span>Order History & Dispatch Tracking</span>
+        </h3>
+        <p class="text-xs text-slate-400">Track current and past cigarette purchases.</p>
+      </div>
+
+      <div id="orders-list-container" class="flex-grow overflow-y-auto space-y-4 pr-1">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ADMIN MANAGEMENT PORTAL MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-5xl w-full p-6 sm:p-8 modal-content-animated relative max-h-[90vh] flex flex-col">
+      <button id="admin-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1 mb-6 flex-shrink-0">
+        <div class="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-widest">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Administrator Master Control</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-serif-brand font-bold text-white">Tobacconist Inventory & Catalog Manager</h3>
+        <p class="text-xs text-slate-400">Add, edit, or delete brands and cigarette product variations in real time.</p>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex items-center gap-3 border-b border-white/10 pb-3 flex-shrink-0 overflow-x-auto text-xs sm:text-sm">
+        <button id="admin-tab-products" class="admin-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-black flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Cigarette Types (<span id="admin-prod-count">22</span>)</span>
+        </button>
+        <button id="admin-tab-brands" class="admin-tab-btn px-4 py-2 rounded-xl font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2">
+          <i data-lucide="crown" class="w-4 h-4"></i>
+          <span>Brands (<span id="admin-brand-count">8</span>)</span>
+        </button>
+        <button id="admin-tab-orders" class="admin-tab-btn px-4 py-2 rounded-xl font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span>Fulfillment Orders</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="flex-grow overflow-y-auto mt-4 pr-1">
+        
+        <!-- Tab 1: Products Table -->
+        <div id="admin-view-products" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white">Manage Cigarette Catalog & Types</h4>
+            <button id="btn-admin-modal-add-product" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Cigarette Type</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-white/10">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="bg-black/60 text-slate-400 uppercase text-[10px] tracking-wider border-b border-white/10">
+                <tr>
+                  <th class="p-3">Product Name</th>
+                  <th class="p-3">Brand</th>
+                  <th class="p-3">Type</th>
+                  <th class="p-3">Specs (Tar/Nic)</th>
+                  <th class="p-3">Pack / Carton</th>
+                  <th class="p-3">Stock</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body" class="divide-y divide-white/5 bg-[#0f1623]/60">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Brands Table -->
+        <div id="admin-view-brands" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white">Manage Cigarette Houses & Brands</h4>
+            <button id="btn-admin-modal-add-brand" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add New Brand</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-white/10">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="bg-black/60 text-slate-400 uppercase text-[10px] tracking-wider border-b border-white/10">
+                <tr>
+                  <th class="p-3">Brand Name</th>
+                  <th class="p-3">Origin / Founded</th>
+                  <th class="p-3">Badge & Tagline</th>
+                  <th class="p-3">Varieties</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-brands-table-body" class="divide-y divide-white/5 bg-[#0f1623]/60">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Orders Fulfillment -->
+        <div id="admin-view-orders" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white">Customer Orders & Dispatch Status</h4>
+          </div>
+          <div id="admin-orders-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 8. ADD/EDIT BRAND MODAL -->
+  <div id="brand-form-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-lg w-full p-8 modal-content-animated relative max-h-[90vh] overflow-y-auto">
+      <button id="brand-form-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1 mb-6">
+        <h3 id="brand-form-title" class="text-2xl font-serif-brand font-bold text-white">Add Cigarette Brand</h3>
+        <p class="text-xs text-slate-400">Configure brand heritage details and theme branding.</p>
+      </div>
+
+      <form id="brand-form" class="space-y-4">
+        <input type="hidden" id="bf-id">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Brand Name</label>
+          <input type="text" id="bf-name" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="e.g. Chesterfield">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Country of Origin</label>
+            <input type="text" id="bf-origin" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="e.g. United States">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Founded Year</label>
+            <input type="number" id="bf-founded" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="1896">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Tagline / Motto</label>
+          <input type="text" id="bf-tagline" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="e.g. They Satisfy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Tobacco Philosophy / Description</label>
+          <textarea id="bf-description" rows="3" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Description of the leaf curing process and flavor profile..."></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Primary Color</label>
+            <input type="color" id="bf-color" value="#d92626" class="w-full h-10 bg-transparent cursor-pointer rounded-lg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Accent Color</label>
+            <input type="color" id="bf-accent" value="#7f1d1d" class="w-full h-10 bg-transparent cursor-pointer rounded-lg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Title</label>
+            <input type="text" id="bf-badge" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Heritage Classic">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 flex justify-end gap-2.5">
+          <button type="button" id="brand-form-cancel" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold rounded-xl shadow-md">Save Brand</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. ADD/EDIT PRODUCT (CIGARETTE TYPE) MODAL -->
+  <div id="product-form-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-2xl w-full p-8 modal-content-animated relative max-h-[90vh] overflow-y-auto">
+      <button id="product-form-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-1 mb-6">
+        <h3 id="product-form-title" class="text-2xl font-serif-brand font-bold text-white">Add Cigarette Variety</h3>
+        <p class="text-xs text-slate-400">Configure cigarette specifications, filter type, pricing, and stock.</p>
+      </div>
+
+      <form id="product-form" class="space-y-4">
+        <input type="hidden" id="pf-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Cigarette House / Brand</label>
+            <select id="pf-brand" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Cigarette Name</label>
+            <input type="text" id="pf-name" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="e.g. Marlboro Touch Gold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Cigarette Type</label>
+            <select id="pf-type" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="Full Flavor">Full Flavor</option>
+              <option value="Light / Smooth">Light / Smooth</option>
+              <option value="Menthol / Capsule">Menthol / Capsule</option>
+              <option value="Ultra Light">Ultra Light</option>
+              <option value="Additive-Free / Organic">Additive-Free / Organic</option>
+              <option value="Full Flavor / Recessed">Full Flavor / Recessed</option>
+              <option value="Slim / Charcoal">Slim / Charcoal</option>
+              <option value="Luxury / Artisanal">Luxury / Artisanal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Stick Format</label>
+            <input type="text" id="pf-format" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="King Size (84mm)">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Filter Architecture</label>
+            <input type="text" id="pf-filter" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Recessed Filter / Charcoal">
+          </div>
+        </div>
+
+        <!-- Specifications -->
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Tar Content</label>
+            <input type="text" id="pf-tar" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="10 mg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nicotine Content</label>
+            <input type="text" id="pf-nicotine" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="0.8 mg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Carbon Monoxide</label>
+            <input type="text" id="pf-co" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="10 mg">
+          </div>
+        </div>
+
+        <!-- Pricing & Stock -->
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Pack Price ($)</label>
+            <input type="number" step="0.01" id="pf-price" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="13.99">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Carton Price ($ - 10 Packs)</label>
+            <input type="number" step="0.01" id="pf-carton-price" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="129.99">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Inventory Stock (Packs)</label>
+            <input type="number" id="pf-stock" required class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="250">
+          </div>
+        </div>
+
+        <!-- Packaging Artwork & Visual Theme -->
+        <div class="p-3 bg-black/40 rounded-xl border border-white/5 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">Pack 3D Artwork & Theme Colors:</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gradient Start</label>
+              <input type="color" id="pf-bg-start" value="#b91c1c" class="w-full h-9 bg-transparent cursor-pointer rounded-lg">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gradient End</label>
+              <input type="color" id="pf-bg-end" value="#7f1d1d" class="w-full h-9 bg-transparent cursor-pointer rounded-lg">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Border Accent</label>
+              <input type="color" id="pf-border" value="#ef4444" class="w-full h-9 bg-transparent cursor-pointer rounded-lg">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Badge Text</label>
+              <input type="text" id="pf-badge-text" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500 uppercase font-mono-code" placeholder="RED">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Flavor Profile & Notes</label>
+          <textarea id="pf-flavor" rows="2" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Bold toasted Burley with aromatic Turkish Oriental top notes..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Search & Filter Tags (comma-separated)</label>
+            <input type="text" id="pf-tags" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Full Flavor, King Size, Toasted">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Customer Rating (0.0 - 5.0)</label>
+            <input type="number" step="0.1" min="1" max="5" id="pf-rating" value="4.8" class="w-full bg-[#090d14] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 pt-1">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="pf-bestseller" class="rounded bg-[#090d14] border-white/20 text-amber-500">
+            <label for="pf-bestseller" class="text-xs text-slate-300">Feature as House Bestseller badge</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="pf-in-stock" checked class="rounded bg-[#090d14] border-white/20 text-emerald-500">
+            <label for="pf-in-stock" class="text-xs text-slate-300">Available for Immediate Sale (In Stock)</label>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 flex justify-end gap-2.5">
+          <button type="button" id="product-form-cancel" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold rounded-xl shadow-md">Save Cigarette Type</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. PRODUCT QUICK-VIEW DETAILS MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-2xl w-full p-8 modal-content-animated relative max-h-[90vh] overflow-y-auto">
+      <button id="quickview-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="quickview-content" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. MOBILE CONNECT & QR CODE MODAL -->
+  <div id="mobile-connect-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel-gold rounded-3xl max-w-md w-full p-6 sm:p-8 modal-content-animated text-center space-y-5 relative">
+      <button id="mobile-modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+        <i data-lucide="smartphone" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-xl font-serif-brand font-bold text-white">Open on Mobile Phone</h3>
+        <p class="text-xs text-slate-400">Ensure your phone is connected to the same Wi-Fi network as your Mac.</p>
+      </div>
+      <!-- QR Code Container -->
+      <div class="bg-white p-4 rounded-2xl inline-block shadow-xl mx-auto border-4 border-amber-500/40">
+        <img id="mobile-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http://192.168.1.31:3000" alt="Mobile QR Code" class="w-44 h-44 object-contain">
+      </div>
+      <div class="space-y-2 text-left">
+        <span class="text-[11px] text-slate-400 block font-medium">Or type this address into Chrome / Safari on your phone:</span>
+        <div class="bg-black/60 p-3 rounded-xl border border-white/10 flex items-center justify-between gap-2">
+          <code id="mobile-network-url" class="font-mono-code text-amber-400 text-sm font-bold truncate">http://192.168.1.31:3000</code>
+          <button id="btn-copy-mobile-url" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors flex-shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-tight">
+          💡 <strong>Why localhost failed:</strong> On a phone, <code class="text-amber-400">localhost</code> points to the phone itself. Use your Mac's Wi-Fi IP (<code class="text-amber-400">192.168.1.31</code>) to access the store!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Main Application Script (ES Module) -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

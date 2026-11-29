@@ -1,0 +1,1 @@
+2026-11-29 05:16:18 [INFO] [cyberrna] [SHADOW] ID: req_test_01  | IP: 127.0.0.1       | GET    /health              | Label: BENIGN | Pred: BENIGN | Score: 0.0450 (Thr: 0.50) | Policy: NORMAL             | Safety: APPROVED_ACTIVE | Action: ALLOW      | Latency:   1.23 ms
