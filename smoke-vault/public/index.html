@@ -773,6 +773,10 @@
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           <span>Fulfillment Orders</span>
         </button>
+        <button id="admin-tab-cyber" class="admin-tab-btn px-4 py-2 rounded-xl font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+          <span>Cyber Defense (<span id="admin-cyber-posture-badge" class="text-emerald-400 font-bold">NORMAL</span>)</span>
+        </button>
       </div>
 
       <!-- Tab Content Area -->
@@ -841,6 +845,129 @@
           </div>
           <div id="admin-orders-list" class="space-y-3">
             <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Cyber Defense & Threat Intelligence -->
+        <div id="admin-view-cyber" class="space-y-5 hidden">
+          <!-- Live Status Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i> Posture
+              </span>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="cyber-stat-posture" class="text-xl font-black text-emerald-400">NORMAL</span>
+                <span id="cyber-stat-mode" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono">SHADOW</span>
+              </div>
+            </div>
+            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-blue-400"></i> Anomaly Score
+              </span>
+              <div class="mt-2">
+                <div class="flex items-baseline justify-between">
+                  <span id="cyber-stat-score" class="text-xl font-black text-white">0.0000</span>
+                  <span class="text-[10px] text-slate-400">Threshold: 0.50</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                  <div id="cyber-score-bar" class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 4%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-purple-400"></i> Inspected Requests
+              </span>
+              <div class="mt-2">
+                <span id="cyber-stat-inspected" class="text-xl font-black text-white">0</span>
+                <span id="cyber-stat-anomalies" class="text-[10px] text-amber-400 ml-2">(0 anomalous)</span>
+              </div>
+            </div>
+            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <i data-lucide="server" class="w-3.5 h-3.5 text-emerald-400"></i> Backend Server
+              </span>
+              <div class="mt-2 flex items-center justify-between">
+                <span id="cyber-stat-backend" class="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Port 8080 Active
+                </span>
+                <button id="btn-cyber-refresh" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors" title="Refresh Telemetry">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Attack Simulator -->
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h5 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i> CyberRNA Defense Simulation & Mode Control
+                </h5>
+                <p class="text-[11px] text-slate-400">Simulate attack vectors to test IsolationForest dynamic posture escalation, or toggle between Shadow and Active enforcement.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-cyber-toggle-mode" class="px-3 py-1.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 border border-purple-500/40 text-xs font-bold transition-all flex items-center gap-1.5">
+                  <i data-lucide="toggle-left" class="w-4 h-4"></i>
+                  <span id="btn-cyber-toggle-mode-text">Switch to Active</span>
+                </button>
+                <button id="btn-cyber-reset" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition-all flex items-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Reset Posture</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Attack Sim Buttons -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-white/5">
+              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mr-1">Simulate Burst:</span>
+              <button class="btn-sim-attack px-3 py-1.5 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" data-attack="credential_stuffing">
+                <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                <span>Credential Stuffing</span>
+              </button>
+              <button class="btn-sim-attack px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" data-attack="ddos">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>DoS Flood</span>
+              </button>
+              <button class="btn-sim-attack px-3 py-1.5 bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" data-attack="recon_scan">
+                <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+                <span>Recon / Scan</span>
+              </button>
+              <button class="btn-sim-attack px-3 py-1.5 bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" data-attack="payload_burst">
+                <i data-lucide="file-warning" class="w-3.5 h-3.5"></i>
+                <span>Payload Stuffing</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Audit Log Stream -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h5 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="list" class="w-3.5 h-3.5 text-emerald-400"></i> Live Security Audit Stream (Recent 25 Events)
+              </h5>
+              <span class="text-[10px] text-slate-400 font-mono">Updates automatically</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-white/10 max-h-64 overflow-y-auto">
+              <table class="w-full text-left text-xs text-slate-300 font-mono">
+                <thead class="bg-black/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-white/10 sticky top-0 z-10">
+                  <tr>
+                    <th class="p-2.5">Time</th>
+                    <th class="p-2.5">Client IP</th>
+                    <th class="p-2.5">Route</th>
+                    <th class="p-2.5">Score</th>
+                    <th class="p-2.5">Posture</th>
+                    <th class="p-2.5">Action</th>
+                    <th class="p-2.5">Latency</th>
+                  </tr>
+                </thead>
+                <tbody id="cyber-audit-table-body" class="divide-y divide-white/5 bg-[#0f1623]/80">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

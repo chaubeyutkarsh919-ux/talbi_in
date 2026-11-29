@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'smokevault_super_secure_jwt_secret_key_2026';
+const CYBER_SECURITY_URL = process.env.CYBERSECURITY_URL || 'http://127.0.0.1:8080';
 
 function getLocalNetworkIp() {
   const interfaces = os.networkInterfaces();
@@ -79,6 +80,79 @@ function requireAdmin(req, res, next) {
 }
 
 app.use(authMiddleware);
+
+// CyberRNA Adaptive Security Integration Middleware
+async function cyberSecurityMiddleware(req, res, next) {
+  // Skip static assets, SSE event stream, or cyber admin management to avoid recursive loops
+  if (
+    req.path === '/api/events' ||
+    req.path.startsWith('/api/admin/cybersecurity') ||
+    req.path.startsWith('/images/') ||
+    req.path.endsWith('.css') ||
+    req.path.endsWith('.js') ||
+    req.path.endsWith('.png') ||
+    req.path.endsWith('.jpg') ||
+    req.path.endsWith('.ico')
+  ) {
+    return next();
+  }
+
+  // Skip if already inspected by upstream proxy
+  if (req.headers['x-cyberrna-inspected']) {
+    return next();
+  }
+
+  let clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
+  if (clientIp.includes(',')) clientIp = clientIp.split(',')[0].trim();
+  if (clientIp.startsWith('::ffff:')) clientIp = clientIp.substring(7);
+
+  const payloadSize = req.headers['content-length'] ? parseInt(req.headers['content-length'], 10) : 0;
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1200);
+
+    const inspectResp = await fetch(`${CYBER_SECURITY_URL}/api/security/inspect`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        client_ip: clientIp,
+        method: req.method,
+        endpoint: req.originalUrl || req.url,
+        payload_size: payloadSize,
+        headers: {
+          'user-agent': req.headers['user-agent'] || '',
+          'content-type': req.headers['content-type'] || '',
+          'host': req.headers['host'] || ''
+        }
+      }),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (inspectResp.ok) {
+      const decision = await inspectResp.json();
+      res.setHeader('X-CyberRNA-Posture', decision.posture || 'NORMAL');
+      res.setHeader('X-CyberRNA-Score', String(decision.anomaly_score || 0));
+
+      if (decision.should_forward === false || (decision.decision === 'DROP' && !decision.is_shadow_mode)) {
+        return res.status(403).json({
+          error: 'Forbidden by CyberRNA Adaptive Security Layer',
+          decision: decision.decision,
+          posture: decision.posture,
+          reasons: decision.reasons
+        });
+      }
+    }
+  } catch (err) {
+    // Fail-open: allow request if cybersecurity backend is temporarily unreachable
+  }
+
+  next();
+}
+
+app.use(cyberSecurityMiddleware);
 
 // --- Server-Sent Events (SSE) for Real-Time Live Sync ---
 let sseClients = [];
@@ -293,6 +367,66 @@ app.post('/api/admin/reset', requireAdmin, (req, res) => {
   const reset = db.resetDatabase();
   broadcastCatalogUpdate('database_reset');
   res.json({ message: 'Database reset to default seed data successfully', stats: { brands: reset.brands.length, products: reset.products.length } });
+});
+
+// --- CyberRNA Security Intelligence & Management Routes ---
+app.get('/api/admin/cybersecurity/telemetry', requireAdmin, async (req, res) => {
+  try {
+    const resp = await fetch(`${CYBER_SECURITY_URL}/api/security/telemetry`, { signal: AbortSignal.timeout(3000) });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    res.json(data);
+  } catch (err) {
+    res.status(503).json({
+      error: 'CyberRNA Backend Offline',
+      details: err.message,
+      url: CYBER_SECURITY_URL
+    });
+  }
+});
+
+app.post('/api/admin/cybersecurity/mode', requireAdmin, async (req, res) => {
+  try {
+    const resp = await fetch(`${CYBER_SECURITY_URL}/api/security/mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req.body),
+      signal: AbortSignal.timeout(3000)
+    });
+    const data = await resp.json();
+    res.status(resp.status).json(data);
+  } catch (err) {
+    res.status(503).json({ error: 'Failed to update CyberRNA mode', details: err.message });
+  }
+});
+
+app.post('/api/admin/cybersecurity/simulate', requireAdmin, async (req, res) => {
+  try {
+    const resp = await fetch(`${CYBER_SECURITY_URL}/api/security/simulate-threat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req.body),
+      signal: AbortSignal.timeout(5000)
+    });
+    const data = await resp.json();
+    res.status(resp.status).json(data);
+  } catch (err) {
+    res.status(503).json({ error: 'Failed to simulate threat', details: err.message });
+  }
+});
+
+app.post('/api/admin/cybersecurity/reset', requireAdmin, async (req, res) => {
+  try {
+    const resp = await fetch(`${CYBER_SECURITY_URL}/api/security/reset-threats`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(3000)
+    });
+    const data = await resp.json();
+    res.status(resp.status).json(data);
+  } catch (err) {
+    res.status(503).json({ error: 'Failed to reset CyberRNA posture', details: err.message });
+  }
 });
 
 // Network Information endpoint for Mobile access & QR codes

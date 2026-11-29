@@ -1,0 +1,19 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "services": {
+        "cybersecurity_main": {
+            "root": "cybersecurity_main",
+            "framework": "fastapi"
+        },
+        "smoke-vault": {
+            "root": "smoke-vault",
+            "framework": "express"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/api/security/:path*",
+            "destination": "/api/security/:path*"
+        }
+    ]
+}

@@ -133,9 +133,12 @@ class SmokeVaultApp {
     this.adminTabProducts = document.getElementById('admin-tab-products');
     this.adminTabBrands = document.getElementById('admin-tab-brands');
     this.adminTabOrders = document.getElementById('admin-tab-orders');
+    this.adminTabCyber = document.getElementById('admin-tab-cyber');
     this.adminViewProducts = document.getElementById('admin-view-products');
     this.adminViewBrands = document.getElementById('admin-view-brands');
     this.adminViewOrders = document.getElementById('admin-view-orders');
+    this.adminViewCyber = document.getElementById('admin-view-cyber');
+    this.adminCyberPostureBadge = document.getElementById('admin-cyber-posture-badge');
     this.adminProductsTableBody = document.getElementById('admin-products-table-body');
     this.adminBrandsTableBody = document.getElementById('admin-brands-table-body');
     this.adminOrdersList = document.getElementById('admin-orders-list');
@@ -255,6 +258,18 @@ class SmokeVaultApp {
     this.adminTabProducts?.addEventListener('click', () => this.switchAdminTab('products'));
     this.adminTabBrands?.addEventListener('click', () => this.switchAdminTab('brands'));
     this.adminTabOrders?.addEventListener('click', () => this.switchAdminTab('orders'));
+    this.adminTabCyber?.addEventListener('click', () => this.switchAdminTab('cyber'));
+
+    // Cyber Defense Actions
+    document.getElementById('btn-cyber-refresh')?.addEventListener('click', () => this.loadCyberTelemetry());
+    document.getElementById('btn-cyber-toggle-mode')?.addEventListener('click', () => this.toggleCyberMode());
+    document.getElementById('btn-cyber-reset')?.addEventListener('click', () => this.resetCyberPosture());
+    document.querySelectorAll('.btn-sim-attack').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const attack = e.currentTarget.getAttribute('data-attack');
+        this.simulateCyberAttack(attack);
+      });
+    });
 
     // Admin Add Brand & Product
     this.btnAdminAddBrand?.addEventListener('click', () => this.openBrandFormModal());
@@ -1387,30 +1402,173 @@ class SmokeVaultApp {
     this.renderAdminProductsTable();
     this.renderAdminBrandsTable();
     this.renderAdminOrders();
+    this.loadCyberTelemetry();
   }
 
   switchAdminTab(tab) {
-    const tabs = [this.adminTabProducts, this.adminTabBrands, this.adminTabOrders];
-    const views = [this.adminViewProducts, this.adminViewBrands, this.adminViewOrders];
+    const tabs = [this.adminTabProducts, this.adminTabBrands, this.adminTabOrders, this.adminTabCyber].filter(Boolean);
+    const views = [this.adminViewProducts, this.adminViewBrands, this.adminViewOrders, this.adminViewCyber].filter(Boolean);
 
     tabs.forEach(t => t.className = 'admin-tab-btn px-4 py-2 rounded-xl font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2');
     views.forEach(v => v.classList.add('hidden'));
 
-    if (tab === 'products') {
+    if (tab === 'products' && this.adminTabProducts) {
       this.adminTabProducts.className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-black flex items-center gap-2';
-      this.adminViewProducts.classList.remove('hidden');
+      this.adminViewProducts?.classList.remove('hidden');
       this.renderAdminProductsTable();
-    } else if (tab === 'brands') {
+    } else if (tab === 'brands' && this.adminTabBrands) {
       this.adminTabBrands.className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-black flex items-center gap-2';
-      this.adminViewBrands.classList.remove('hidden');
+      this.adminViewBrands?.classList.remove('hidden');
       this.renderAdminBrandsTable();
-    } else if (tab === 'orders') {
+    } else if (tab === 'orders' && this.adminTabOrders) {
       this.adminTabOrders.className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-black flex items-center gap-2';
-      this.adminViewOrders.classList.remove('hidden');
+      this.adminViewOrders?.classList.remove('hidden');
       this.renderAdminOrders();
+    } else if (tab === 'cyber' && this.adminTabCyber) {
+      this.adminTabCyber.className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-black flex items-center gap-2';
+      this.adminViewCyber?.classList.remove('hidden');
+      this.loadCyberTelemetry();
     }
 
     renderIcons();
+  }
+
+  async loadCyberTelemetry() {
+    try {
+      const res = await fetch('/api/admin/cybersecurity/telemetry', {
+        headers: { 'Authorization': `Bearer ${store.token}` }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      this.renderCyberTelemetry(data);
+    } catch (err) {
+      console.warn('Cyber telemetry fetch notice:', err.message);
+    }
+  }
+
+  renderCyberTelemetry(data) {
+    const postureEl = document.getElementById('cyber-stat-posture');
+    const modeEl = document.getElementById('cyber-stat-mode');
+    const scoreEl = document.getElementById('cyber-stat-score');
+    const scoreBar = document.getElementById('cyber-score-bar');
+    const inspectedEl = document.getElementById('cyber-stat-inspected');
+    const anomaliesEl = document.getElementById('cyber-stat-anomalies');
+    const modeBtnText = document.getElementById('btn-cyber-toggle-mode-text');
+    const auditTbody = document.getElementById('cyber-audit-table-body');
+
+    const posture = data.posture || 'NORMAL';
+    const score = Number(data.anomaly_score || 0);
+    const isShadow = data.is_shadow_mode !== false;
+
+    if (this.adminCyberPostureBadge) {
+      this.adminCyberPostureBadge.textContent = posture;
+      this.adminCyberPostureBadge.className = posture === 'NORMAL' ? 'text-emerald-400 font-bold' : (posture === 'ELEVATED' ? 'text-amber-400 font-bold' : 'text-red-400 font-bold');
+    }
+
+    if (postureEl) {
+      postureEl.textContent = posture;
+      postureEl.className = `text-xl font-black ${posture === 'NORMAL' ? 'text-emerald-400' : posture === 'ELEVATED' ? 'text-amber-400' : 'text-red-400'}`;
+    }
+
+    if (modeEl) {
+      modeEl.textContent = isShadow ? 'SHADOW' : 'ACTIVE';
+      modeEl.className = `text-[10px] px-2 py-0.5 rounded-full font-mono ${isShadow ? 'bg-slate-800 text-slate-300' : 'bg-red-900/60 text-red-300 font-bold'}`;
+    }
+
+    if (modeBtnText) {
+      modeBtnText.textContent = isShadow ? 'Switch to Active' : 'Switch to Shadow';
+    }
+
+    if (scoreEl) scoreEl.textContent = score.toFixed(4);
+    if (scoreBar) {
+      const pct = Math.min(Math.round(score * 100), 100);
+      scoreBar.style.width = `${Math.max(pct, 4)}%`;
+      scoreBar.className = `h-1.5 rounded-full transition-all duration-300 ${score < 0.3 ? 'bg-emerald-500' : score < 0.5 ? 'bg-amber-500' : 'bg-red-500'}`;
+    }
+
+    if (inspectedEl && data.stats) inspectedEl.textContent = data.stats.total_inspected || 0;
+    if (anomaliesEl && data.stats) anomaliesEl.textContent = `(${data.stats.total_anomalies || 0} anomalous)`;
+
+    if (auditTbody) {
+      const events = data.recent_events || [];
+      if (events.length === 0) {
+        auditTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No security events recorded yet</td></tr>`;
+      } else {
+        auditTbody.innerHTML = events.map(ev => {
+          const timeStr = new Date(ev.timestamp * 1000).toLocaleTimeString();
+          const scoreVal = Number(ev.anomaly_score || 0).toFixed(3);
+          const isAnom = scoreVal >= (data.anomaly_threshold || 0.5);
+          const actionColor = ev.decision === 'DROP' ? 'text-red-400' : ev.decision === 'THROTTLE' ? 'text-amber-400' : 'text-emerald-400';
+          return `
+            <tr class="hover:bg-white/5 transition-colors">
+              <td class="p-2.5 text-slate-400">${timeStr}</td>
+              <td class="p-2.5 font-bold text-slate-200">${escapeHtml(ev.client_ip || '127.0.0.1')}</td>
+              <td class="p-2.5 text-amber-300 font-semibold">${escapeHtml(ev.method || 'GET')} ${escapeHtml(ev.endpoint || '/')}</td>
+              <td class="p-2.5 ${isAnom ? 'text-red-400 font-bold' : 'text-slate-400'}">${scoreVal}</td>
+              <td class="p-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] ${ev.posture === 'NORMAL' ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'}">${escapeHtml(ev.posture || 'NORMAL')}</span></td>
+              <td class="p-2.5 font-bold ${actionColor}">${escapeHtml(ev.decision || 'ALLOW')}</td>
+              <td class="p-2.5 text-slate-400">${ev.processing_time_ms ? ev.processing_time_ms + 'ms' : '<1ms'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+    renderIcons();
+  }
+
+  async toggleCyberMode() {
+    const modeEl = document.getElementById('cyber-stat-mode');
+    const currentMode = modeEl?.textContent?.toLowerCase() || 'shadow';
+    const targetMode = currentMode === 'shadow' ? 'active' : 'shadow';
+
+    try {
+      const res = await fetch('/api/admin/cybersecurity/mode', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${store.token}`
+        },
+        body: JSON.stringify({ mode: targetMode })
+      });
+      const data = await res.json();
+      showToast(`🛡️ CyberRNA Mode: ${data.operating_mode?.toUpperCase()}`, 'success');
+      this.loadCyberTelemetry();
+    } catch (err) {
+      showToast('Failed to switch mode', 'error');
+    }
+  }
+
+  async simulateCyberAttack(attackType) {
+    showToast(`⚡ Simulating ${attackType} traffic burst...`, 'info');
+    try {
+      const res = await fetch('/api/admin/cybersecurity/simulate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${store.token}`
+        },
+        body: JSON.stringify({ attack_type: attackType, count: 12 })
+      });
+      const data = await res.json();
+      showToast(`⚠️ Posture escalated to ${data.new_posture} (Score: ${data.anomaly_score})`, data.new_posture === 'NORMAL' ? 'success' : 'warning');
+      this.loadCyberTelemetry();
+    } catch (err) {
+      showToast('Simulation failed', 'error');
+    }
+  }
+
+  async resetCyberPosture() {
+    try {
+      const res = await fetch('/api/admin/cybersecurity/reset', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${store.token}` }
+      });
+      const data = await res.json();
+      showToast(`✅ Defense posture reset to ${data.posture}`, 'success');
+      this.loadCyberTelemetry();
+    } catch (err) {
+      showToast('Reset failed', 'error');
+    }
   }
 
   updateAdminCounts() {
